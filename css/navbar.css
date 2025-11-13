@@ -1,0 +1,168 @@
+/* css/navbar.css - updated for NAH44 navbar (use .nah-navbar) */
+
+.nah-navbar {
+  background-color: #fff !important;
+  border-bottom: 1px solid #e9ecef;
+  padding: 0.8rem 0;
+  z-index: 9999;
+}
+
+/* Brand Styling */
+.nah-navbar .navbar-brand {
+  font-size: 1.6rem;
+  color: #111827;
+  letter-spacing: 0.3px;
+}
+.nah-navbar .navbar-brand .text-warning {
+  color: #ffd400 !important;
+}
+
+/* Navbar Links */
+.nah-navbar .nav-link {
+  color: #374151;
+  font-weight: 500;
+  font-size: 1rem;
+  margin: 0 0.6rem;
+  transition: color 0.18s ease;
+}
+.nah-navbar .nav-link:hover,
+.nah-navbar .nav-link.active {
+  color: #ffd400;
+}
+
+/* Dropdowns */
+.nah-navbar .dropdown-menu {
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.08);
+  border: none;
+}
+.nah-navbar .dropdown-item {
+  color: #374151;
+  font-weight:500;
+}
+.nah-navbar .dropdown-item:hover {
+  background-color: #fff7cc;
+  color: #111;
+}
+
+/* Right-arrow inside dropdown items */
+.nah-navbar .dropdown-menu .dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.nah-navbar .dropdown-menu .dropdown-item .dropdown-arrow {
+  color: #94a3b8; /* muted gray for arrow */
+  font-size: 0.95rem;
+  transition: color .18s ease;
+}
+
+/* highlight arrow on hover / active */
+.nah-navbar .dropdown-menu .dropdown-item:hover .dropdown-arrow,
+.nah-navbar .dropdown-menu .dropdown-item:focus .dropdown-arrow {
+  color: #ffd400; /* your yellow accent */
+}
+
+/* --- About dropdown replica styling & submenu --- */
+.about-dropdown {
+  border: none;
+  padding: 0.35rem 0;
+  min-width: 200px;
+}
+
+/* submenu panel (right-side card in dropdown) */
+.submenu-panel {
+  position: absolute;
+  top: 6px;
+  left: 100%;
+  min-width: 190px;
+  background: #fff;
+  color: #1f2937;
+  border-radius: 10px;
+  padding: 10px;
+  transform-origin: left top;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.08);
+  border: 1px solid rgba(2,6,23,0.04);
+  display: none;
+  z-index: 2100;
+}
+
+.submenu-panel.open { display: block; }
+
+.submenu-panel .submenu-item {
+  display: block;
+  padding: 10px 12px;
+  color: #374151;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.submenu-panel .submenu-item:hover,
+.submenu-panel .submenu-item:focus {
+  background: #f8fafc;
+  color: #111827;
+  text-decoration: none;
+}
+
+/* caret for Contact button animation */
+.has-submenu .submenu-caret {
+  color: #94a3b8;
+  transition: transform .18s ease, color .18s ease;
+}
+.has-submenu[aria-expanded="true"] .submenu-caret {
+  transform: translateX(4px);
+  color: #ffd400;
+}
+
+/* Right Icons */
+.icon-link {
+  color: #374151;
+  font-size: 1.15rem;
+  background: transparent;
+  border: 0;
+  padding: 0.15rem;
+}
+.icon-link:hover { color: #ffd400; }
+
+/* flag */
+.flag-icon {
+  width: 28px;
+  height: 20px;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Toggler */
+.navbar-toggler {
+  border: none;
+}
+.navbar-toggler:focus { box-shadow: none; }
+
+/* Small screens: put submenu inside flow */
+@media (max-width: 991px) {
+  .nah-navbar .navbar-nav {
+    text-align: center;
+    background: #fff;
+    padding: 0.75rem 0;
+  }
+  .nah-navbar .nav-link {
+    margin: 0.45rem 0;
+  }
+  .flag-icon { width: 24px; height: 16px; }
+
+  .submenu-panel {
+    position: static;
+    display: none;
+    margin-top: 8px;
+    width: 100%;
+  }
+  .submenu-panel.open { display: block; }
+}
+
+/* Ensure the navbar toggler icon is visible on white background */
+.navbar-light .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(55,65,81, 0.9)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
